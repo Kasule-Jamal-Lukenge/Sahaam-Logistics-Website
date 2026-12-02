@@ -36,6 +36,7 @@ function Header() {
   )
 }
 
+// Hero
 function Hero() {
   const [i, setI] = useState(0)
   useEffect(() => {
