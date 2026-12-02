@@ -1,4 +1,5 @@
-import { ArrowUpRight, MessageCircle, Mail, MapPin, FlaskConical } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, FlaskConical } from 'lucide-react'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
 import { CONTACT } from '../data.js'
 
 export const wa = (text = '') => `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`
@@ -17,7 +18,7 @@ export function Header() {
           {links.map(([l, h]) => <a key={l} href={h} className={h === window.location.pathname && h !== '/' ? 'active' : ''}>{l}</a>)}
         </nav>
         <div className="header-cta">
-          <a className="btn btn-ghost" href={wa('Hello Sahaam Logistics')} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp</a>
+          <a className="btn btn-ghost" href={wa('Hello Sahaam Logistics')} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> WhatsApp</a>
           <a className="btn btn-primary" href="/#quote">Request a quote <ArrowUpRight size={16} /></a>
         </div>
       </div>
@@ -40,7 +41,7 @@ export function Contact() {
       <div className="wrap">
         <SectionHead eyebrow="CONTACT SAHAAM" title="Have a requirement? Open the conversation." text="For quote requests, use the form above. For a quick first message, WhatsApp is the easiest path." />
         <div className="contact-grid">
-          <div><MessageCircle size={20} /><h4>Call or WhatsApp</h4>
+          <div><WhatsAppIcon size={22} /><h4>Call or WhatsApp</h4>
             <a href={wa()} target="_blank" rel="noreferrer">WhatsApp {CONTACT.whatsappDisplay}</a>
             {CONTACT.phones.map((p) => <a key={p} href={`tel:${p.replace(/\s/g, '')}`}>Call {p}</a>)}
           </div>

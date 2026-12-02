@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Send, Clock, CheckCircle2, Truck, ShieldCheck, LayoutGrid, Check } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Send, Clock, CheckCircle2, Truck, ShieldCheck, LayoutGrid, Check } from 'lucide-react'
 import { CONTACT, CATEGORIES, VALUES, AUDIENCES, STEPS } from '../data.js'
 import { wa, Header, Footer, Contact, SectionHead } from '../components/common.jsx'
 
+import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 function Photo({ cat, className = '' }) {
   if (cat.image) return <img className={`photo ${className}`} src={cat.image} alt={cat.title} loading="lazy" />
   const Icon = cat.icon
@@ -232,7 +233,7 @@ function Quote({ form, setForm }) {
           <div className="form-foot">
             <p>{sent ? <><Check size={13} /> Thanks — your message is ready to send in your email or WhatsApp app.</> : 'Send by email, or by WhatsApp for the fastest reply.'}</p>
             <div className="row">
-              <button type="button" className="btn btn-ghost" onClick={(e) => { if (e.currentTarget.form.reportValidity()) submit('wa')(e) }}><MessageCircle size={15} /> WhatsApp</button>
+              <button type="button" className="btn btn-ghost" onClick={(e) => { if (e.currentTarget.form.reportValidity()) submit('wa')(e) }}><WhatsAppIcon size={17} /> WhatsApp</button>
               <button type="submit" className="btn btn-primary">Send request <Send size={15} /></button>
             </div>
           </div>

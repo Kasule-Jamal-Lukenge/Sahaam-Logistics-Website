@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ChevronRight, MessageCircle, Search, PackageSearch, Phone } from 'lucide-react'
+import { ChevronRight, Search, PackageSearch, Phone } from 'lucide-react'
 import { CONTACT } from '../data.js'
 import { wa, Header, Footer, Contact } from '../components/common.jsx'
+import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 // No backend yet. When one exists, replace this with a fetch to e.g. GET /api/requests/:code
 // returning { code, status, updates: [...] } (or null if not found).
@@ -51,7 +52,7 @@ function TrackRequestBody() {
           )}
           <p className="help">
             <span>Need a hand?</span>
-            <a href={wa()} target="_blank" rel="noreferrer"><MessageCircle size={14} /> WhatsApp {CONTACT.whatsappDisplay}</a>
+            <a href={wa()} target="_blank" rel="noreferrer"><WhatsAppIcon size={15} /> WhatsApp {CONTACT.whatsappDisplay}</a>
             {CONTACT.phones.map((p) => <a key={p} href={`tel:${p.replace(/\s/g, '')}`}><Phone size={14} /> Call {p}</a>)}
             <a href={`mailto:${CONTACT.email}`}>Email Sahaam</a>
           </p>
